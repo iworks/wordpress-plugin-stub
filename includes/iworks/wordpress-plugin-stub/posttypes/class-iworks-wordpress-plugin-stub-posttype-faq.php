@@ -201,6 +201,10 @@ class iworks_wordpress_plugin_stub_posttype_faq extends iworks_wordpress_plugin_
 			$atts,
 			'iworks/wordpress-plugin-stub/faq/list'
 		);
+		$allowed_tags = array( 'article', 'aside', 'div', 'section' );
+		if ( ! in_array( $args['tag'], $allowed_tags, true ) ) {
+			$args['tag'] = 'aside';
+		}
 		if ( empty( $args['term_id'] ) ) {
 			return $content;
 		}
